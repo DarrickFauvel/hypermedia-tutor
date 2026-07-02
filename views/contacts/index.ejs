@@ -1,0 +1,29 @@
+<%- include("../partials/header") %>
+
+<p>
+  <span id="contact-count"><%= contacts.length %></span>
+</p>
+
+<form hx-post="/contacts" hx-target="#tbody" hx-swap="beforeend">
+  <input type="text" name="name" placeholder="Name" />
+  <input type="email" name="email" placeholder="Email" />
+  <input type="text" name="phone" placeholder="Phone" />
+  <button type="submit">Submit</button>
+</form>
+
+<input type="search" name="search" hx-get="/contacts/search" hx-trigger="input changed delay:300ms" hx-target="#tbody" hx-swap="innerHTML">
+  
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+    </tr>
+  </thead>
+  <tbody id="tbody">
+    <%- include("./_rows", {contacts}) %>
+  </tbody>
+</table>
+
+<%- include("../partials/footer") %>

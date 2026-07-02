@@ -1,0 +1,14 @@
+<tr>
+  <td><%= contact.name %></td>
+  <td><%= contact.email %></td>
+  <td><%= contact.phone %></td>
+  <td>
+    <button
+      hx-delete="/contacts/<%= contact.id %>"
+      hx-target="closest tr"
+      hx-swap="delete"
+    >
+      X
+    </button>
+  </td>
+</tr>
